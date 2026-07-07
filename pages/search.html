@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Search for movies on Absolute Cinema">
+        <meta name="author" content="Stephane">
+        <title>Search - Absolute Cinema</title>
+        <link rel="stylesheet" href="../css/main.css">
+        <link rel="stylesheet" href="../css/animations.css">
+        <link rel="stylesheet" href="../css/responsive.css">
+    </head>
+    <body>
+        <header>
+            <div class="logo">
+                <h1>Absolute Cinema</h1>
+            </div>
+            <nav aria-label="main navigation">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="search.html" aria-current="page"></a>Search</li>
+                    <li><a href="favorites.html">Favourites</a></li>
+                </ul>
+            </nav>
+            <div class="weather-widget" aria-label="weather widget">
+                <!-- meow -->
+            </div>
+        </header>
+        <main>
+            <section class="search-section">
+                <h2>These aren't the movies you're looking for</h2>
+                <p>Find a cool movie, and then sail the seven seas, my friend.</p>
+                <form class="search-bar" role="search" aria-label="movie search">
+                    <input
+                        type="search"
+                        id="hero-search"
+                        name="search"
+                        placeholder="Ask and ye shall receive..."
+                        aria-label="movie search"
+                        autocomplete="off"
+                    >
+                    <button type="submit" aria-label="submit search">Search</button>
+                </form>
+
+                <div class="search-filters" aria-label="search filters">
+                    <label for="genre-filter">Genre</label>
+                    <select id="genre-filter" name="genre">
+                        <option value="">Sigma star</option>
+                        <option value="28">Fightey punchey shootey</option>
+                        <option value="35">Hehe funny</option>
+                        <option value="18">Oh my they r yelling</option>
+                        <option value="27">Spooki</option>
+                        <option value="878">uaopau oauoauoa "f word" aouaou aouaoua</option>
+                        <option value="53">Michael Jackson song with zombies</option>
+                        <option value="16">Verbalase 50 thousand dollar</option>
+                        <option value="12">Minecraft</option>
+                    </select>
+
+                    <label for="year-filter">Year</label>
+                    <input
+                        type="number"
+                        id="year-filter"
+                        name="year"
+                        placeholder="Literally 1984"
+                        min="1900"
+                        max="2026"
+                        aria-label="Filter by year"
+                    >
+
+                    <label for="sort-filter">Sort By</label>
+                    <select id="sort-filter" name="sort">4
+                        <option value="popularity.desc">Most Popular</option>
+                        <option value="vote_average.desc">Tuffest</option>
+                        <option value="release_date.desc">I like em young (epstein)</option>
+                        <option value="release_date.asc">I like em gilf</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="search-results" aria-labelledby="results-heading">
+                <h2 id="results-heading">Results</h2>
+                <p class="results-count" aria-live="polite" id="results-count"></p>
+                <div class="movie-grid" id="search-grid" aria-live="polite">
+                    <!-- meow-->
+                </div>
+                <div class="pagination" id="pagination" aria-label="pagination">
+                    <!-- meow -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Absolute Cinema. Movide data sourced from the <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDb</a> database.</p>
+            <nav aria-label="footer navigation">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                </ul>
+            </nav>
+        </footer>
+
+        <script type="module" src="../js/main.js"></script>
+    </body>
+</html>

@@ -1,0 +1,205 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// ===========================
+// MOBILE FIRST BASE STYLES
+// (no media query = mobile default)
+// ===========================
+
+// Header
+header {
+    flex-direction: column;
+    padding: v.$spacing-sm;
+    gap: v.$spacing-sm;
+    height: auto;
+
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+
+    nav ul {
+        gap: v.$spacing-sm;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .weather-widget {
+        font-size: 0.85rem;
+    }
+}
+
+// Movie grid - single column on mobile
+.movie-grid {
+    grid-template-columns: 1fr;
+    gap: v.$spacing-md;
+}
+
+// Movie card
+.movie-card {
+    .movie-card-title {
+        font-size: 0.9rem;
+    }
+}
+
+// Hero section
+.hero {
+    padding: v.$spacing-lg v.$spacing-md;
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .search-bar {
+        flex-direction: column;
+
+        input {
+            width: 100%;
+        }
+
+        button{
+            width: 100%;
+        }
+    }
+}
+
+
+// Search filters — stack vertically on mobile
+.search-filters {
+    flex-direction: column;
+    gap: v.$spacing-sm;
+
+    select, input {
+        width: 100%;
+    }
+}
+
+// Movie details hero
+.movie-hero-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    .movie-poster {
+        width: 200px;
+    }
+}
+
+// Cast grid — 2 columns on mobile
+.cast-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+// ===========================
+// SMALL PHONES (480px+)
+// ===========================
+@include m.sm {
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+
+    .hero .search-bar {
+        flex-direction: row;
+
+        input {
+            width: auto;
+            flex: 1;
+        }
+
+        button {
+            width: auto;
+        }
+    }
+}
+
+// ===========================
+// TABLETS (768px+)
+// ===========================
+@include m.md {
+    header {
+        flex-direction: row;
+        height: v.$header-height;
+        padding: 0 v.$spacing-lg;
+
+        nav ul {
+            justify-content: flex-end;
+            flex-wrap: nowrap;
+        }
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .search-filters {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-end;
+
+        select, input {
+            width: auto;
+        }
+    }
+
+    .movie-hero-content {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+
+        .movie-poster {
+            width: 250px;
+        }
+    }
+
+    .cast-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+// ===========================
+// DESKTOP (1024px+)
+// ===========================
+@include m.lg {
+    .movie-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    // Homepage layout — featured + sidebar
+    main {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: v.$spacing-lg;
+    }
+
+    .movie-hero-content {
+        .movie-poster {
+            width: 300px;
+            flex-shrink: 0;
+        }
+    }
+
+    .cast-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+// ===========================
+// LARGE DESKTOP (1280px+)
+// ===========================
+@include m.xl {
+    body {
+        max-width: v.$max-width;
+        margin: 0 auto;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .cast-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+}

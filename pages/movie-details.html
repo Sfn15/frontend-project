@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <meta name="description" content="Search up movies, most of which are garbage but there's some good ones!">
+        <meta name="keywords" content="movies, cinema, absolute cinema">
+        <meta name="author" content="Stephane">
+        <title>Absolute Cinema</title>
+        <link rel="stylesheet" href="../css/main.css">
+        <link rel="stylesheet" href="../css/animations.css">
+        <link rel="stylesheet" href="../css/responsive.css">
+    </head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Absolute Cinema</h1>
+        </div>
+        <nav aria-label="main navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="favorites.html">Favourites</a></li>
+            </ul>
+        </nav>
+        <div class="weather-widget" aria-label="weather widget">
+            <!-- populated by JS -->
+        </div>
+    </header>
+
+    <main>
+        <!-- Movie Hero Section -->
+        <section class="movie-hero" id="movie-hero" aria-labelledby="movie-title">
+            <div class="movie-backdrop" id="movie-backdrop">
+                <!-- backdrop image set by JS -->
+            </div>
+            <div class="movie-hero-content">
+                <img
+                    id="movie-poster"
+                    src=""
+                    alt=""
+                    class="movie-poster"
+                    width="300"
+                    height="450"
+                    loading="lazy"
+                >
+                <div class="movie-info">
+                    <h2 id="movie-title"></h2>
+                    <div class="movie-meta" id="movie-meta">
+                        <!-- year, runtime, rating populated by JS -->
+                    </div>
+                    <div class="movie-genres" id="movie-genres">
+                        <!-- genre tags populated by JS -->
+                    </div>
+                    <p class="movie-overview" id="movie-overview"></p>
+                    <button
+                        id="favorite-btn"
+                        class="favorite-btn"
+                        aria-label="Add to favorites"
+                        aria-pressed="false"
+                    >
+                        Add to Favorites
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trailer Section -->
+        <section class="movie-trailer" aria-labelledby="trailer-heading">
+            <h2 id="trailer-heading">Trailer</h2>
+            <div class="trailer-container" id="trailer-container">
+                <!-- iframe populated by JS -->
+            </div>
+        </section>
+
+        <!-- Cast Section -->
+        <section class="movie-cast" aria-labelledby="cast-heading">
+            <h2 id="cast-heading">Cast</h2>
+            <div class="cast-grid" id="cast-grid" aria-live="polite">
+                <!-- populated by JS -->
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="movie-reviews" aria-labelledby="reviews-heading">
+            <h2 id="reviews-heading">Reviews</h2>
+            <div class="reviews-list" id="reviews-list" aria-live="polite">
+                <!-- populated by JSONPlaceholder + TMDb reviews -->
+            </div>
+        </section>
+
+        <!-- Similar Movies -->
+        <section class="similar-movies" aria-labelledby="similar-heading">
+            <h2 id="similar-heading">Similar Movies</h2>
+            <div class="movie-grid" id="similar-grid" aria-live="polite">
+                <!-- populated by JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Absolute Cinema. Movide data sourced from the <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDb</a> database.</p>
+        <nav aria-label="footer navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+            </ul>
+        </nav>
+    </footer>
+    <script type="module" src="../js/main.js"></script>
+</body>
+</html>

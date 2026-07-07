@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <meta name="description" content="Search up movies, most of which are garbage but there's some good ones!">
+        <meta name="keywords" content="movies, cinema, absolute cinema">
+        <meta name="author" content="Stephane">
+        <title>Absolute Cinema</title>
+        <link rel="stylesheet" href="css/main.css">
+        <link rel="stylesheet" href="css/animations.css">
+        <link rel="stylesheet" href="css/responsive.css">
+    </head>
+    <body>
+        <header>
+            <div class="logo">
+                <h1>Absolute Cinema</h1>
+            </div>
+            <nav aria-label="main navigation">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="pages/search.html">Search</a></li>
+                    <li><a href="pages/favorites.html">Favourites</a></li>
+                </ul>
+            </nav>
+            <div class="weather-widget" aria-label="weather widget">
+                <!--JS does its thang-->
+            </div>
+        </header>
+        <main>
+            <section class="hero">
+                <h2>These aren't the movies you're looking for</h2>
+                <p>Find a cool movie, and then sail the seven seas, my friend.</p>
+                <form class="search-bar" role="search" aria-label="movie search">
+                    <input
+                        type="search"
+                        id="hero-search"
+                        name="search"
+                        placeholder="Ask and ye shall receive..."
+                        aria-label="movie search"
+                        autocomplete="off"
+                    >
+                    <button type="submit" aria-label="submit search">Search</button>
+                </form>
+            </section>
+
+            <section class="trending" aria-labelledby="trending-heading">
+                <h2 id="trending-heading">What the masses are consuming this week</h2>
+                <div class="movie grid" id="trending-grid" aria-live="polite">
+                    <!--JS does its thang-->
+                </div>
+            </section>
+
+            <section class="popular" aria-labelledby="popular-heading">
+                <h2 id="popular-heading">What the masses tend to consume</h2>
+                <div class="movie-grid" id="popular-grid" aria-live="polite">
+                    <!--JS does its thang-->
+                </div>
+            </section>
+
+        </main>
+        <footer>
+            <p>&copy; 2026 Absolute Cinema. Movide data sourced from the <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDb</a> database.</p>
+        </footer>   
+        
+        <script type="module" src="../js/main.js"></script>
+
+
+    </body>
+    
+</html>

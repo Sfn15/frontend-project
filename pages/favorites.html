@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <meta name="description" content="Search up movies, most of which are garbage but there's some good ones!">
+        <meta name="keywords" content="movies, cinema, absolute cinema">
+        <meta name="author" content="Stephane">
+        <title>Absolute Cinema</title>
+        <link rel="stylesheet" href="../css/main.css">
+        <link rel="stylesheet" href="../css/animations.css">
+        <link rel="stylesheet" href="../css/responsive.css">
+    </head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Absolute Cinema</h1>
+        </div>
+        <nav aria-label="main navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="favorites.html" aria-current="page">Favourites</a></li>
+            </ul>
+        </nav>
+        <div class="weather-widget" aria-label="weather widget">
+            <!-- populated by JS -->
+        </div>
+    </header>
+
+    <main>
+        <section class="favorites-section" aria-labelledby="favorites-heading">
+            <h2 id="favorites-heading">Your Favourites</h2>
+            <p class="favorites-count" aria-live="polite" id="favorites-count"></p>
+
+            <div class="favorites-controls">
+                <button id="clear-favorites" aria-label="Clear all favorites">
+                    Clear All
+                </button>
+                <label for="favorites-sort">Sort by</label>
+                <select id="favorites-sort">
+                    <option value="date-added">Unc-ness</option>
+                    <option value="title">Title</option>
+                    <option value="rating">Tuffness</option>
+                </select>
+            </div>
+
+            <div class="movie-grid" id="favorites-grid" aria-live="polite">
+                <!-- populated by JS -->
+            </div>
+
+            <div class="empty-state" id="empty-favorites" hidden>
+                <p>You haven't added any favorites yet.</p>
+                <a href="search.html">Search for movies</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Absolute Cinema. Movide data sourced from the <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDb</a> database.</p>
+        <nav aria-label="footer navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+            </ul>
+        </nav>
+    </footer>
+    <script type="module" src="../js/main.js"></script>
+</body>
+</html>

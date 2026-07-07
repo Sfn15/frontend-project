@@ -1,0 +1,160 @@
+@use 'variables' as v;
+
+
+@mixin sm {
+    @media (min-width: #{v.$breakpoint-sm}){
+        @content;
+    }
+}
+
+@mixin md {
+    @media (min-width: #{v.$breakpoint-md}){
+        @content;
+    }
+}
+
+
+@mixin lg {
+    @media (min-width: #{v.$breakpoint-lg}){
+        @content;
+    }
+}
+
+@mixin xl {
+    @media (min-width: #{v.$breakpoint-xl}){
+        @content;
+    }
+}
+
+
+
+
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin flex-between{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@mixin flex-column{
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+
+
+// text
+
+
+@mixin responsive-text($min, $preferred, $max) {
+    font-size: clamp($min, $preferred, $max);
+}
+
+@mixin truncate($lines: 1) {
+    @if $lines == 1 {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    } @else {
+        display: -webkit-box;
+        -webkit-line-clamp: $lines;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
+
+// cards
+
+@mixin card {
+    background-color: v.$color-surface;
+    border-radius: v.$radius-md;
+    box-shadow: v.$shadow-md;
+    overflow: hidden;
+    transition: transform v.$transition-base, box-shadow v.$transition-base;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: v.$shadow-lg;
+    }
+}
+
+
+
+// buttons
+
+@mixin button-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: v.$spacing-sm v.$spacing-md;
+    border: none;
+    border-radius: v.$radius-sm;
+    cursor: pointer;
+    font-family: v.$font-family-heading;
+    font-size: v.$font-size-base;
+    transition: background-color v.$transition-fast, transform v.$transition-fast;
+
+    &:hover {
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+@mixin button-primary {
+    @include button-base;
+    background-color: v.$color-primary;
+    color: v.$color-text;
+
+    &:hover {
+        background-color: v.$color-primary-dark;
+    }
+}
+
+@mixin button-secondary {
+    @include button-base;
+    background-color: v.$color-surface-light;
+    color: v.$color-text;
+
+    &:hover {
+        background-color: v.$color-border;
+    }
+}
+
+
+
+//overlay
+
+@mixin overlay($opacity: 0.7) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, $opacity);
+}
+
+
+
+//loading skeleton 
+
+@mixin skeleton {
+    background: linear-gradient(
+        90deg,
+        v.$color-surface 25%,
+        v.$color-surface-light 50%,
+        v.$color-surface 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
