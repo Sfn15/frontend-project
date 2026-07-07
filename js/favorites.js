@@ -75,7 +75,7 @@ export function sortFavorites(favorites, sortBy = 'date-added'){
     return [...favorites].sort((a, b) => {
         switch (sortBy){
             case 'title': 
-                return a.title.localCompare(b.title);
+                return a.title.localeCompare(b.title);
             case 'rating':
                 return b.vote_average - a.vote_average;
             case 'date-added':
@@ -85,8 +85,11 @@ export function sortFavorites(favorites, sortBy = 'date-added'){
 }
 
 export function renderFavorites(sortBy = 'date-added') {
+    // helps me stay sane during debugging
+    console.table(getFavorites());
+
     const grid = document.getElementById('favorites-grid');
-    const emptyState = document.getElementbyId('empty-favorites');
+    const emptyState = document.getElementById('empty-favorites');
     const countEl = document.getElementById('favorites-count');
 
     if(!grid) return;
@@ -94,12 +97,12 @@ export function renderFavorites(sortBy = 'date-added') {
     const favorites = sortFavorites(getFavorites(), sortBy);
 
     if (countEl){
-        countEl.textContent = `${favorites.length} mvoie${favorites.length !== 1 ? 's' : ''} saved`;
+        countEl.textContent = `${favorites.length} movie${favorites.length !== 1 ? 's' : ''} saved`;
     }
 
     if(favorites.length === 0){
         grid.innerHTML = '';
-        if (emptyState) emptyState.removeAttributes('hidden');
+        if (emptyState) emptyState.removeAttribute('hidden');
         return;
     }
 
@@ -110,8 +113,8 @@ export function renderFavorites(sortBy = 'date-added') {
         <img
             class="movie-card-poster"
             src="${getPosterUrl(movie.poster_path)}"
-            alt="${movie.title} poster
-            loading="lazy
+            alt="${movie.title} poster"
+            loading="lazy"
             
         >
         <button
@@ -135,7 +138,7 @@ export function renderFavorites(sortBy = 'date-added') {
                 <p>${movie.overview}</p>
                 <span class="view-details-btn">View Details</span>
             </a>
-        </div
+        </div>
     `).join('');
 
     grid.querySelectorAll('.movie-card-favorite').forEach(btn => {

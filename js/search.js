@@ -38,7 +38,7 @@ export function renderMovieCard(movie, index = 0) {
                     <span class="movie-card-rating">⭐ ${formatRating(movie.vote_average)}</span>
                 </div>
             </div>
-            
+            <a
                 href="/pages/movie-details.html?id=${movie.id}"
                 class="movie-card-overlay"
                 aria-label="View details for ${movie.title}"
